@@ -1,0 +1,14 @@
+.content-area2 {
+    padding: 10px 10px 10px 10px;
+}
+#products-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.product-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}

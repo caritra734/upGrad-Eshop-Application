@@ -1,0 +1,37 @@
+.content-area {
+    padding-inline-start: 500px;
+    padding-top: 10px;
+}
+.form-group {
+    display: flex;
+    justify-content: center;
+    flex-direction: column; 
+    margin-bottom: 15px;
+    width: 300px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #717572;
+}
+.form-group label {
+    margin-bottom: 2px; 
+}
+.submit-button {
+    padding: 8px 16px;
+    background-color: #100e97;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 300px;
+    box-shadow: #717572 0px 4px 6px -1px; 
+}
+.submit-button:hover {
+    background-color: #221fe2; 
+    transform: translateY(-1px);
+    color:#f8ee98
+}
+.footer{
+    padding-top: 40px;
+    font-size: small;
+    color: #717572;
+} 

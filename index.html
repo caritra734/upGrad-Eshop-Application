@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>upGrad-eshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- CRITICAL STATE MANAGEMENT CSS: PLACED HERE FOR PRECEDENCE -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+
+        /* Custom style to make SVG icons look like material icons when needed */
+        .icon-fill-primary {
+            fill: theme('colors.indigo.100');
+            stroke: theme('colors.indigo.600');
+        }
+
+        /* State management classes for demonstration (used for logged-in/out simulation) */
+        /* These rules ensure the correct content is hidden immediately on page load */
+        .logged-in-view .logged-out-only { display: none !important; }
+        .logged-out-view .logged-in-only { display: none !important; }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        'xl': '0.75rem',
+                    }
+                }
+            }
+        }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <class="logged-in-view"> <!-- Change to 'logged-in-view' to simulate a logged-in user -->
+
+    <!-- Navbar Structure (AppBar) -->
+    <nav class="bg-blue-600 shadow-xl sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                
+                <!-- Logo Section: upGrad Eshop with ShoppingCart icon -->
+                <a href="#products" class="flex-shrink-0 flex items-center hover:opacity-80 transition">
+                    <!-- ShoppingCart icon (simulating Material UI/Lucide via inline SVG) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 mr-2 icon-fill-primary">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 12.08a2 2 0 0 0 2 1.92h9.28a2 2 0 0 0 2-1.92L23 6H6"></path>
+                    </svg>
+                    <span class="text-2xl font-bold text-white tracking-wider">
+                        upGrad Eshop
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links and Actions (Visible on MD and up) -->
+                <div class="hidden md:flex items-center space-x-4">
+
+                    <!-- Content shown when NOT logged in -->
+                    <div class="logged-out-only flex items-center space-x-4">
+                        <a href="#login" class="text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 px-3 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out">
+                            Login
+                        </a>
+                        <a href="#signup" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-200 ease-in-out transform hover:scale-105">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- Content shown when LOGGED IN -->
+                    <div class="logged-in-only flex items-center space-x-4">
+                        <!-- Search Bar -->
+                        <form onsubmit="event.preventDefault(); console.log('Searching for: ' + document.getElementById('desktop-search').value);" class="flex items-center">
+                            <input
+                                type="text"
+                                id="desktop-search"
+                                placeholder="Search Products..."
+                                class="px-3 py-1.5 border border-gray-300 rounded-l-lg text-sm focus:ring-indigo-500 focus:border-indigo-500 w-64"
+                            />
+                            <button
+                                type="submit"
+                                class="bg-indigo-500 hover:bg-indigo-600 text-white p-1.5 rounded-r-lg flex items-center justify-center"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            </button>
+                        </form>
+
+                        <!-- Home Link -->
+                        <a href="#products" class="flex items-center space-x-1 text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 px-3 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out">
+                            <span>Home</span>
+                        </a>
+
+                        <!-- Admin Link (Only visible to admin users) -->
+                        <a href="#addproducts" class="flex items-center space-x-1 text-purple-600 bg-purple-100 hover:bg-purple-200 px-3 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out">
+                            <span>Add Products</span>
+                        </a>
+
+                        <!-- Logout Button -->
+                        <button onclick="console.log('Logging out user'); document.body.classList.remove('logged-in-view'); document.body.classList.add('logged-out-view');" class="flex items-center space-x-1 text-red-600 bg-red-100 hover:bg-red-200 px-3 py-2 rounded-lg text-sm font-medium transition duration-150 ease-in-out">
+                            <!-- LogOut Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button (Visible only on Mobile) -->
+                <div class="md:hidden">
+                    <button
+                        id="mobile-menu-button"
+                        type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 transition duration-150 ease-in-out"
+                        aria-controls="mobile-menu-content"
+                        aria-expanded="false"
+                    >
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Menu Icon (Hamburger) -->
+                        <svg id="menu-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                        <!-- X Icon (Close) -->
+                        <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Content (Conditionally Rendered by JS/CSS) -->
+        <div id="mobile-menu-content" class="md:hidden max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-2 sm:px-3">
+                
+                <!-- Content shown when LOGGED IN -->
+                <div class="logged-in-only space-y-2">
+                    <!-- Mobile Search Form -->
+                    <form onsubmit="event.preventDefault(); console.log('Searching for: ' + document.getElementById('mobile-search').value);" class="flex">
+                        <input
+                            type="text"
+                            id="mobile-search"
+                            placeholder="Search Products..."
+                            class="w-full px-3 py-2 border border-gray-300 rounded-l-lg text-base focus:ring-indigo-500 focus:border-indigo-500"
+                        />
+                        <button
+                            type="submit"
+                            class="bg-indigo-500 hover:bg-indigo-600 text-white p-2 rounded-r-lg"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </form>
+                    
+                    <!-- Home Link -->
+                    <a href="#products" class="mobile-nav-item flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <span>Home</span>
+                    </a>
+
+                    <!-- Admin Link -->
+                    <a href="#addproducts" class="mobile-nav-item flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium text-purple-700 bg-purple-50 hover:bg-purple-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        <span>Add Products</span>
+                    </a>
+
+                    <!-- Logout Button -->
+                    <button onclick="console.log('Logging out user'); document.body.classList.remove('logged-in-view'); document.body.classList.add('logged-out-view');" class="mobile-nav-item mt-2 w-full flex justify-center items-center space-x-3 py-2 px-4 rounded-lg text-base shadow-md transition duration-200 ease-in-out bg-red-500 hover:bg-red-600 text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+
+                <!-- Content shown when NOT logged in -->
+                <div class="logged-out-only space-y-2">
+                    <a href="#login" class="mobile-nav-item flex items-center space-x-3 px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                        <span>Login</span>
+                    </a>
+                    <button onclick="console.log('Navigating to signup');" class="mobile-nav-item mt-2 w-full flex justify-center items-center space-x-3 py-2 px-4 rounded-lg text-base shadow-md transition duration-200 ease-in-out bg-indigo-500 hover:bg-indigo-600 text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                        <span>Sign Up</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Placeholder Content -->
+    <main class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+        <div class="p-8 bg-white rounded-xl shadow-lg border border-dashed border-gray-300">
+            <h2 class="text-xl font-semibold text-gray-800">Main Application Content</h2>
+            <p class="mt-2 text-gray-600">This area would contain the login, signup, or products page, depending on the current user state.</p>
+            <p class="mt-4 text-sm text-indigo-500">
+                To simulate a logged-in user, change the class on the `body` tag from `logged-out-view` to `logged-in-view` and refresh the preview.
+            </p>
+        </div>
+    </main>
+
+    <!-- JavaScript for Mobile Menu Toggle (Basic DOM manipulation) -->
+    <script>
+        const menuButton = document.getElementById('mobile-menu-button');
+        const menuContent = document.getElementById('mobile-menu-content');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        menuButton.addEventListener('click', () => {
+            const isExpanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+            
+            // Toggle aria attribute
+            menuButton.setAttribute('aria-expanded', !isExpanded);
+
+            // Toggle menu visibility using max-height (for smooth transition)
+            if (!isExpanded) {
+                // Open menu
+                menuContent.style.maxHeight = '500px'; // Set to a large enough value
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                // Close menu
+                menuContent.style.maxHeight = '0';
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+        
+        // Add listeners to close the menu when a link is clicked
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                menuButton.setAttribute('aria-expanded', 'false');
+                menuContent.style.maxHeight = '0';
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+    </script>
+  </body>
+</html>
